@@ -1,0 +1,90 @@
+{
+    "spacing": 0,
+    "modules-left": ["custom/power", "hyprland/workspaces"],
+    "modules-center": ["custom/timer"],
+    "modules-right": ["tray", "bluetooth", "network", "battery", "pulseaudio", "custom/nepaliclock"],
+
+    "custom/power": {
+        "format": "⭘ ",
+        "tooltip": false,
+        "on-click": "wlogout -b 5"
+    },
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{name}",
+        "cursor": true
+    },
+
+    "custom/timer": {
+        "exec": "/home/arthur/.config/waybar/scripts/timer.py status",
+        "return-type": "json",
+        "interval": 1,
+        "signal": 8,
+        "on-click": "/home/arthur/.config/waybar/scripts/timer.py toggle",
+        "on-click-right": "/home/arthur/.config/waybar/scripts/timer.py stop",
+        "tooltip": true
+    },
+
+    "tray": {
+        "icon-size": 20,
+        "spacing": 10,
+        "cursor": true
+    },
+
+    "bluetooth": {
+        "format": " 󰂯 ",
+        "format-disabled": " 󰂲 ",
+        "format-connected": " 󰂱 ",
+        "on-click": "kitty -e bluetui"
+    },
+
+    "network": {
+        "format-wifi": " ",
+        "format-ethernet": " ",
+        "format-linked": " ",
+        "format-disconnected": " ",
+        "format-alt": "  {ipaddr}",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+        "tooltip-format-disconnected": "Disconnected"
+    },
+
+    "battery": {
+        "states": {
+            "good": 85,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-full": "{icon} {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-alt": "{icon} {capacity}%",
+        "format-icons": [" ", " ", " ", " ", " "],
+        "tooltip-format": "{time}",
+        "cursor": false
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "  {volume}%",
+        "format-bluetooth": " {volume}%",
+        "format-bluetooth-muted": "  {volume}%",
+        "format-icons": {
+            "headphone": " ",
+            "headset": " ",
+            "default": [" "]
+        },
+        "on-click": "pavucontrol"
+    },
+
+    "custom/nepaliclock": {
+        "exec": "/home/arthur/.config/waybar/scripts/nepali_clock.py",
+        "return-type": "json",
+        "interval": 60,
+        "on-click": "swaync-client -t -sw",
+        "tooltip": true
+    }
+}
